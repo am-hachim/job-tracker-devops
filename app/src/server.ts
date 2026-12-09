@@ -1,2 +1,5 @@
-import { config } from "./config.js";
-console.log(config);
+import { checkDb, closeDb } from "./db.js";
+
+await checkDb();
+console.log("DB OK");
+await closeDb();
