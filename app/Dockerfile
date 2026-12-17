@@ -22,6 +22,6 @@ COPY --chown=node:node --from=build /app/dist ./dist
 
 USER node
 
-EXPOSE 3001
+EXPOSE 3008
 
 CMD ["node", "dist/server.js"]
