@@ -3,19 +3,32 @@ name: CI
 on:
   pull_request:
     branches:
-      -main
+      - main
 
 jobs:
   build:
+    shell: bash
     runs-on: ubuntu-latest
+    defaults:
+      working-directory: ./app
     steps:
-      -name: Checkout code
+      - name: Checkout code
         uses: actions/checkout@v6
-      -name: Set up Node
+      - name: Set up Node
         uses: actions/setup-node@v7
         with:
           node-version: '22'
-        run: npm ci   
+          cache: 'npm'
+          cache-dependency-path: app/package-lock.json
+
+      - name: instal dep    
+        run: npm ci
+
+      - name: run test
+        run: 'npm test'   
+
+      - name: build docker image
+        working-directory: .   
         run: docker build -t job-tracker:test app/
         
 
