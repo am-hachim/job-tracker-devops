@@ -7,10 +7,10 @@ on:
 
 jobs:
   build:
-    shell: bash
     runs-on: ubuntu-latest
     defaults:
-      working-directory: ./app
+      run:
+        working-directory: ./app
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -23,6 +23,12 @@ jobs:
 
       - name: instal dep    
         run: npm ci
+
+      - name: typecheck
+        run: npm run typecheck     
+
+      - name: lint
+        run: npm run lint    
 
       - name: run test
         run: 'npm test'   
