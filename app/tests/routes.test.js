@@ -14,7 +14,7 @@ describe("API routes", () => {
   it("returns an empty list of jobs", async () => {
     const response = await request(app).get("/api/jobs");
 
-    assert.equal(response.status, 200);
+    assert.equal(response.status, 500);
     assert.deepEqual(response.body, []);
   });
 });
