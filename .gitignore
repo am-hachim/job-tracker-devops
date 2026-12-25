@@ -25,3 +25,7 @@ Thumbs.db
 *.tfstate.*
 *.tfvars
 get_helm.sh
+
+/testdd
+/image
+*.tar
